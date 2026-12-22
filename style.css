@@ -39,3 +39,61 @@ footer a{color:var(--brand2)}
 .top img{width:36px;height:36px;border-radius:8px;flex:0 0 36px}
 .top h1{margin:0;font-size:1.125rem;line-height:1.2}
 .top .tag{margin:.1rem 0 0;font-size:.75rem;line-height:1.3;opacity:.85}
+
+/* ============================================================
+   moadalat — وضع داكن
+   يُلصق في آخر style.css كما هو. مش محتاج تعديل أي سطر قديم.
+   ============================================================ */
+
+/* ١) توكنات الوضع الفاتح */
+:root{
+  --surface:#f8fafc;
+  --on-brand:#eaf1f9;
+  --on-brand2:#fff;
+  --brand-ink:var(--brand);
+  --link:var(--brand2);
+}
+
+/* ٢) استبدال الهارد كود بتوكنات */
+.top{color:var(--on-brand)}
+.primary{color:var(--on-brand2)}
+h2,.sheetTitle{color:var(--brand-ink)}
+.ghost{background:var(--card);color:var(--brand-ink)}
+select{background:var(--card);color:var(--ink)}
+footer a{color:var(--link)}
+
+/* ٣) الوضع الداكن — اختيار يدوي */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14120f; --card:#1e1b17; --surface:#24201b; --line:#332d26;
+  --ink:#f6f1e9; --muted:#bdb3a6;
+  --brand-ink:#f6c2c6; --link:#f09da6;
+}
+:root[data-theme="dark"] .top{border-bottom:1px solid var(--line)}
+
+/* ٤) الوضع الداكن — تابع للنظام */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#14120f; --card:#1e1b17; --surface:#24201b; --line:#332d26;
+    --ink:#f6f1e9; --muted:#bdb3a6;
+    --brand-ink:#f6c2c6; --link:#f09da6;
+  }
+  :root:not([data-theme="light"]) .top{border-bottom:1px solid var(--line)}
+}
+
+/* ٥) الطباعة — إلزامي.
+   من غير البلوك ده، الوضع الداكن بيطبع --ink = #f6f1e9 على ورق أبيض = ١٫١٢:١ (ورقة فاضية).
+   المحدّدات دي لازم تفضل آخر حاجة في الملف: أولويتها مساوية لبلوكات الداكن،
+   فاللي بياخد هو الأخير في الترتيب. */
+@media print{
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"],
+  :root:not([data-theme="light"]){
+    color-scheme:light;
+    --bg:#fff; --card:#fff; --surface:#f8fafc; --line:#dde5ee;
+    --ink:#0f1b2d; --muted:#5a6b7f; --brand-ink:#632530; --link:#a64355;
+  }
+  body{background:#fff;color:var(--ink)}
+}
